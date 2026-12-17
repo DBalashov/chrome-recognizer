@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Live Captions (Whisper)",
+  "version": "0.1.0",
+  "description": "Распознаёт речь из звука текущей вкладки (Meet, YouTube и любые сайты) локальной нейросетью Whisper, переводит и показывает текст в углу экрана.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Включить/выключить субтитры",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "web_accessible_resources": []
+}
